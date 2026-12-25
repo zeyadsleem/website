@@ -76,7 +76,10 @@ maintained elsewhere:
 app.use(
   '*',
   ipRestriction(getConnInfo, {
-    allowList: ['127.0.0.1', ({ addr }) => isAllowed(addr)],
+    allowList: [
+    '127.0.0.1',
+    ({ addr, type }) => type === 'IPv4' && isAllowed(addr),
+    ],
   })
 )
 ```
